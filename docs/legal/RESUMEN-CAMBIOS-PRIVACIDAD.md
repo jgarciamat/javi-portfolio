@@ -441,3 +441,36 @@ tanda anterior quedan así (detalle en `docs/consola-crypto.md`, «Ranking mensu
 - **Duda para el abogado**: si basta con el texto propuesto o hace falta mencionar la función en
   las condiciones (que no prometa ahorros: la pantalla ya lo dice en su aviso fijo).
 
+
+# Cambios del 04/12/2026: la política se ajusta a lo que hace el código
+
+Aplicado en `app.privacy.*` (es/en, fecha 4 de diciembre de 2026). No hay versión de la política
+que obligue a aceptarla de nuevo y `TERMS_VERSION` no cambia. **Sin revisión de abogado.**
+
+- **Borrador de Autónomos (s2.item18, s8.item3)**: las cifras y opciones se envían al servidor para
+  calcularlo (con nombres de bienes y subvenciones y, en operaciones intracomunitarias, nombre y
+  NIF-IVA). No se guardan; sí los contadores por trimestre y el territorio del último borrador.
+- **Importación (s2.item19, s4.item3, `app.import.useAiHint`)**: la vista previa envía todos los
+  movimientos leídos; con la IA activada, también envía conceptos y categorías en ese momento.
+- **Dictado por voz (s2.item20, s3.item1, s4.item10)**.
+- **Copia externa en Cloudflare R2 (s4.item1-2, s5.item2, s6.item10, s11.p2, diálogo de borrado)**:
+  «14 días como máximo» pasa a «poco más de dos semanas», porque la copia se hace una vez al día.
+- **Terceros**: IA (qué recibe), Stripe (email e identificador), Resend (todos los correos), Google
+  (también la ventana de borrar la cuenta) y YouTube (s4.item11, nuevo).
+
+## Dudas abiertas
+
+60. **Sentry**: el servidor envía errores solo si `deploy/.env` tiene `SENTRY_DSN` (no comprobado en
+    el servidor). La política no lo menciona. La web y la app tienen `VITE_SENTRY_DSN` vacío.
+61. **Registros (s6.item4)**: dice que no guardan datos financieros ni IP. Los errores que envía la
+    app se escriben con mensaje, ruta y navegador sin filtrar, y falta comprobar si los registros de
+    errores de Caddy en el servidor incluyen la IP.
+62. **Origen del alta (s3.item10, s8.p2, s8.item6)**: siguen describiendo `mm_acq`, que la app ya
+    no guarda. Textos propuestos en los puntos 15 a 19, sin aplicar.
+63. **Consola crypto y «Tu dinero perdido»**: sus datos aún no figuran en la política (puntos 31 a 59
+    y la propuesta del 25/10/2026).
+64. **Discapacidad en el borrador de Autónomos**: la casilla del seguro de salud puede ser un dato de
+    salud (art. 9). Confirmar la base.
+65. **Aviso de cambios (s10)**: se promete un aviso en la app y no existe para la política (duda 14).
+66. **Hetzner (Helsinki)** y la ubicación del almacenamiento de R2: no comprobables desde el
+    repositorio.

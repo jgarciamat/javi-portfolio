@@ -16,7 +16,7 @@ function Items({ section, count }: { section: string; count: number }) {
 }
 
 // Revisar con un abogado: los textos (app.privacy.* en es.json/en.json) describen lo que hace
-// el código a 13/11/2026; las dudas abiertas están en docs/legal/RESUMEN-CAMBIOS-PRIVACIDAD.md.
+// el código a 04/12/2026; las dudas abiertas están en docs/legal/RESUMEN-CAMBIOS-PRIVACIDAD.md.
 export function PrivacyPolicyPage() {
   const { t } = useI18n();
   const goBack = useGoBack();
@@ -44,7 +44,7 @@ export function PrivacyPolicyPage() {
         <section className="privacy-section">
           <h2 className="privacy-section-title">{t('app.privacy.s2.title')}</h2>
           <p>{t('app.privacy.s2.intro')}</p>
-          <Items section="s2" count={17} />
+          <Items section="s2" count={20} />
         </section>
 
         {/* Section 3 */}
@@ -62,7 +62,7 @@ export function PrivacyPolicyPage() {
         <section className="privacy-section">
           <h2 className="privacy-section-title">{t('app.privacy.s4.title')}</h2>
           <p>{t('app.privacy.s4.p1')}</p>
-          <Items section="s4" count={9} />
+          <Items section="s4" count={11} />
           <p>{t('app.privacy.s4.p2')}</p>
         </section>
 
@@ -77,7 +77,7 @@ export function PrivacyPolicyPage() {
         <section className="privacy-section">
           <h2 className="privacy-section-title">{t('app.privacy.s6.title')}</h2>
           <p>{t('app.privacy.s6.p1')}</p>
-          <Items section="s6" count={9} />
+          <Items section="s6" count={10} />
         </section>
 
         {/* Section 7 */}
