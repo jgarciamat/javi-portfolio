@@ -279,10 +279,10 @@
    so the content below does not jump when the data arrives. The free plan shows next month only
    and the Premium notice instead of «what if…»: 1149 px and 793 px. On a phone the months became
    cards on 3-12-2026 (measured: 334 px more with six months, 16 px more with one). With six months
-   the body runs from 1570 to 1645 px as the end-of-month text changes: the space kept sits in the
-   middle. */
+   the body runs from about 1570 to 1722 px as the end-of-month text and the fonts change: the space
+   kept leans to the tall side (the CI measured 1722 px). */
 .forecast-panel--loading .collapsible-body--open .collapsible-body-inner {
-  min-height: 1610px;
+  min-height: 1668px;
 }
 
 .forecast-panel--loading.forecast-panel--free .collapsible-body--open .collapsible-body-inner {
