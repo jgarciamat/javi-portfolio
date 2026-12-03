@@ -16,9 +16,9 @@ export const DEFAULT_CATALOG: PlanCatalog = {
   limits: {
     free: {
       resources: {
-        accounts: 3,
+        accounts: 5,
         budgets: 5,
-        goals: 2,
+        goals: 4,
         recurringRules: 5,
         customAlerts: 3,
         rentaCalculations: 3,
@@ -154,6 +154,7 @@ const COMPARED_RESOURCES: LimitedResource[] = [
 const FREE_RESOURCE_NOTES: Partial<Record<LimitedResource, string>> = {
   rentaCalculations: 'pricing.perCampaign',
   autonomoDrafts: 'pricing.perQuarter',
+  autonomoPdfs: 'pricing.perQuarterCount',
   captures: 'pricing.perMonthCount',
 };
 

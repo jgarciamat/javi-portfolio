@@ -208,7 +208,7 @@ function usePdfDownload(draft: AutonomoDraft, inputs: AutonomoInputs | null) {
     setSaving(true);
     setFailed(false);
     try {
-      // Counted first: the free plan has one PDF, and a 402 opens the plans instead.
+      // Counted first: the free plan has one PDF a quarter, and a 402 opens the plans instead.
       await businessApi.recordPdf();
       const text = pdfText(t, { money, date }, draft, inputs);
       const blob = await buildAutonomoPdf(draft, inputs, text, date);
@@ -282,7 +282,7 @@ function RetaAndDeadlines({ draft }: { draft: AutonomoDraft }) {
   );
 }
 
-/** Download the PDF, or the plans once the free one is used. */
+/** Download the PDF, or the plans once this quarter's free one is used. */
 function PdfActions({ draft, inputs }: { draft: AutonomoDraft; inputs: AutonomoInputs | null }) {
   const { t } = useI18n();
   const plan = useOptionalPlan();

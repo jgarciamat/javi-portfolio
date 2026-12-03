@@ -55,9 +55,9 @@ describe('Plans and limits', () => {
       limits: {
         free: {
           resources: {
-            accounts: 3,
+            accounts: 5,
             budgets: 5,
-            goals: 2,
+            goals: 4,
             recurringRules: 5,
             customAlerts: 3,
             rentaCalculations: 3,
@@ -92,7 +92,7 @@ describe('Plans and limits', () => {
     expect(await billing()).toMatchObject({
       plan: 'free',
       trialDaysLeft: 0,
-      limits: { resources: { accounts: 3 } },
+      limits: { resources: { accounts: 5 } },
     });
   });
 
@@ -104,21 +104,21 @@ describe('Plans and limits', () => {
 
   it('answers 402 with the limit when the free plan is full', async () => {
     expireTrial(ctx, user);
-    for (const name of ['Efectivo', 'Ahorro']) {
+    for (const name of ['Efectivo', 'Ahorro', 'Hucha', 'Nómina']) {
       await request(ctx.app)
         .post('/api/accounts')
         .set(user.auth)
         .send({ name, type: 'cash' })
         .expect(201);
     }
-    const fourthAccount = await request(ctx.app)
+    const sixthAccount = await request(ctx.app)
       .post('/api/accounts')
       .set(user.auth)
       .send({ name: 'Tarjeta', type: 'card' })
       .expect(402);
-    expect(fourthAccount.body).toMatchObject({
+    expect(sixthAccount.body).toMatchObject({
       code: 'PLAN_LIMIT',
-      details: { resource: 'accounts', limit: 3 },
+      details: { resource: 'accounts', limit: 5 },
     });
 
     for (const category of ['Ocio', 'Vivienda', 'Alimentación', 'Transporte', 'Salud']) {
@@ -141,7 +141,7 @@ describe('Plans and limits', () => {
       .expect(402);
     expect(sixth.body.details).toEqual({ resource: 'budgets', limit: 5 });
 
-    for (const name of ['Viaje', 'Colchón']) {
+    for (const name of ['Viaje', 'Colchón', 'Moto', 'Boda']) {
       await request(ctx.app)
         .post('/api/goals')
         .set(user.auth)
@@ -153,7 +153,7 @@ describe('Plans and limits', () => {
       .set(user.auth)
       .send({ name: 'Coche', target: 1000 })
       .expect(402);
-    expect(goal.body.details).toEqual({ resource: 'goals', limit: 2 });
+    expect(goal.body.details).toEqual({ resource: 'goals', limit: 4 });
   });
 
   it('keeps what was created during the trial but blocks adding more', async () => {
@@ -168,7 +168,7 @@ describe('Plans and limits', () => {
       .set(user.auth)
       .send({ archived: true })
       .expect(200);
-    for (const name of ['Tarjeta', 'Hucha']) {
+    for (const name of ['Tarjeta', 'Hucha', 'Nómina', 'Viajes']) {
       await request(ctx.app)
         .post('/api/accounts')
         .set(user.auth)
@@ -177,9 +177,9 @@ describe('Plans and limits', () => {
     }
     expireTrial(ctx, user);
 
-    // Four accounts were created during the trial; the free plan allows three.
+    // Six accounts were created during the trial; the free plan allows five.
     const list = await request(ctx.app).get('/api/accounts').set(user.auth).expect(200);
-    expect(list.body.accounts).toHaveLength(4);
+    expect(list.body.accounts).toHaveLength(6);
     await request(ctx.app)
       .patch(`/api/accounts/${extra.id}`)
       .set(user.auth)

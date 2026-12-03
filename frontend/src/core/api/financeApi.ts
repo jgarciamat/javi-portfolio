@@ -367,7 +367,7 @@ export const businessApi = {
       body: jsonBody({ year, quarter, inputs }),
     });
   },
-  /** Counts a draft downloaded as a PDF (the free plan has one; a 402 opens the plans). */
+  /** Counts a draft downloaded as a PDF (the free plan has one a quarter; a 402 opens the plans). */
   recordPdf() {
     return apiRequest<{ used: number }>('/business/draft/pdf', { method: 'POST' });
   },

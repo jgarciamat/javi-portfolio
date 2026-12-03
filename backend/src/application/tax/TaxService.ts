@@ -147,10 +147,20 @@ export class TaxService {
     });
   }
 
-  /** A draft downloaded as a PDF: the free plan can download one, Premium as many as it wants. */
+  /** Draft PDFs downloaded this calendar quarter (what the free plan limits). */
+  pdfsThisQuarter(userId: string): number {
+    const { year, quarter } = quarterOf(this.clock.now());
+    return this.pdfs.count(userId, year, quarter);
+  }
+
+  /**
+   * A draft downloaded as a PDF: the free plan can download one each calendar quarter, Premium as
+   * many as it wants. The quarter is the server's, never the one the app asks for.
+   */
   recordPdf(userId: string): { used: number } {
-    this.entitlements.assertCanCreate(userId, 'autonomoPdfs', this.pdfs.count(userId));
-    return { used: this.pdfs.increment(userId) };
+    const { year, quarter } = quarterOf(this.clock.now());
+    this.entitlements.assertCanCreate(userId, 'autonomoPdfs', this.pdfsThisQuarter(userId));
+    return { used: this.pdfs.increment(userId, year, quarter) };
   }
 
   private movements(userId: string): BusinessMovement[] {

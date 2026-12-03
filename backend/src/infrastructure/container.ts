@@ -580,7 +580,7 @@ export function buildContainer(db: Db, config: AppConfig, overrides: ContainerOv
         customAlerts: repos.alerts.listByUser(userId).length,
         rentaCalculations: renta.usedThisCampaign(userId),
         autonomoDrafts: tax.draftsThisQuarter(userId),
-        autonomoPdfs: repos.autonomoPdfs.count(userId),
+        autonomoPdfs: tax.pdfsThisQuarter(userId),
         assets: repos.assets.listByUser(userId).length,
         imports: repos.imports.count(userId),
         captures: importer.capturesThisMonth(userId),

@@ -396,7 +396,16 @@ describe('GoalsView', () => {
       name: tr('app.goals.deleteLabel', { name: 'Viaje' }),
     });
     expect(remove).toHaveTextContent(tr('app.goals.delete'));
+    // Deleting asks first: «no» keeps the goal.
     fireEvent.click(remove);
+    const dialog = screen.getByRole('dialog', { name: tr('app.goals.deleteTitle') });
+    expect(dialog).toHaveTextContent(tr('app.goals.deleteConfirm', { name: 'Viaje' }));
+    fireEvent.click(screen.getByRole('button', { name: tr('app.confirm.delete.cancel') }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(api.goalApi.delete).not.toHaveBeenCalled();
+    fireEvent.click(remove);
+    fireEvent.click(screen.getByRole('button', { name: tr('app.confirm.delete.confirm') }));
+    expect(screen.queryByRole('dialog')).toBeNull();
     await waitFor(() => expect(api.goalApi.delete).toHaveBeenCalledWith('g1'));
     fireEvent.click(screen.getByRole('button', { name: tr('app.goals.showArchived') }));
     fireEvent.click(

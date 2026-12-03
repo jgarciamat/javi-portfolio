@@ -52,6 +52,8 @@ function seed(db: Db): void {
     INSERT INTO renta_campaign_uses (user_id, campaign, uses) VALUES ('ana', 2026, 2), ('ana', 2025, 1);
     INSERT INTO autonomo_quarter_drafts (user_id, year, quarter, uses, territory, territory_extra)
       VALUES ('ana', 2026, 1, 1, 'ceuta', 1);
+    INSERT INTO autonomo_quarter_pdfs (user_id, year, quarter, uses)
+      VALUES ('ana', 2026, 1, 1), ('ana', 2025, 4, 2);
     INSERT INTO import_uses (user_id, uses) VALUES ('ana', 2);
     INSERT INTO capture_month_uses (user_id, month, uses) VALUES ('ana', '2026-03', 4), ('ana', '2026-02', 15);
     INSERT INTO referral_codes (user_id, code, rewards_granted) VALUES ('ana', 'ANA1', 1);
@@ -151,6 +153,10 @@ describe('SqlitePersonalDataReader', () => {
           { year: 2026, quarter: 1, uses: 1, territory: 'ceuta', territoryExtra: 1 },
         ],
         autonomoPdfs: 0,
+        autonomoPdfsByQuarter: [
+          { year: 2025, quarter: 4, uses: 2 },
+          { year: 2026, quarter: 1, uses: 1 },
+        ],
       },
       imports: 2,
       capturesByMonth: [

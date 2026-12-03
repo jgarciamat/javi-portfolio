@@ -12,6 +12,7 @@ import { useFinances } from '../../application/FinancesContext';
 import '../css/Sections.css';
 import { EmojiPickerButton } from '../components/EmojiPickerButton';
 import { Icon } from '@shared/components/Icon';
+import { ConfirmDeleteModal } from '@shared/components/ConfirmDeleteModal';
 import { ExportButtons } from '../components/ExportButtons';
 import { GoalDateLine, type LeaksForGoal } from '../components/GoalDateSheet';
 import type { YearMonth } from '../../domain/goalDate';
@@ -265,6 +266,8 @@ export function GoalsView({ onOpenTab }: { onOpenTab: (tab: DashboardTab) => voi
   const goals = useResource(() => goalApi.getAll(), [goalApi], { initial: [] as Goal[] });
   const action = useAction();
   const [showArchived, setShowArchived] = useState(false);
+  // The goal waiting for «yes, delete».
+  const [deleting, setDeleting] = useState<Goal | null>(null);
   const all = goals.data;
   const visible = all.filter((g) => showArchived || !g.archived);
   const reached = all.some((g) => g.progress.completed);
@@ -364,7 +367,7 @@ export function GoalsView({ onOpenTab }: { onOpenTab: (tab: DashboardTab) => voi
               leaks={leaks}
               onOpenTab={onOpenTab}
               onToggleArchive={() => run(() => goalApi.update(g.id, { archived: !g.archived }))}
-              onDelete={() => run(() => goalApi.delete(g.id))}
+              onDelete={() => setDeleting(g)}
             />
           ))}
         </ul>
@@ -374,6 +377,17 @@ export function GoalsView({ onOpenTab }: { onOpenTab: (tab: DashboardTab) => voi
           </button>
         )}
       </div>
+      {deleting && (
+        <ConfirmDeleteModal
+          title={t('app.goals.deleteTitle')}
+          message={t('app.goals.deleteConfirm', { name: deleting.name })}
+          onCancel={() => setDeleting(null)}
+          onConfirm={() => {
+            setDeleting(null);
+            void run(() => goalApi.delete(deleting.id));
+          }}
+        />
+      )}
       {/* The tour's «when will you reach your goal?» points at the first goal's date, or here. */}
       <div className="card" data-tour="goal-date">
         <h3 className="subsection-title">

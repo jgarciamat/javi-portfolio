@@ -4,16 +4,25 @@ import './css/ConfirmDeleteModal.css';
 import { Icon } from '@shared/components/Icon';
 
 interface ConfirmDeleteModalProps {
+  /** What is being deleted, when it is not a movement. */
+  title?: string;
+  message?: string;
   onConfirm: () => void;
   onCancel: () => void;
 }
 
-/** Confirmation shown before deleting a movement. */
-export function ConfirmDeleteModal({ onConfirm, onCancel }: ConfirmDeleteModalProps) {
+/** Confirmation shown before deleting something (a movement unless told otherwise). */
+export function ConfirmDeleteModal({
+  title,
+  message,
+  onConfirm,
+  onCancel,
+}: ConfirmDeleteModalProps) {
   const { t } = useI18n();
+  const heading = title ?? t('app.confirm.delete.title');
   return (
     <Modal
-      label={t('app.confirm.delete.title')}
+      label={heading}
       onClose={onCancel}
       overlayClassName="confirm-delete-overlay"
       className="confirm-delete-modal"
@@ -21,8 +30,8 @@ export function ConfirmDeleteModal({ onConfirm, onCancel }: ConfirmDeleteModalPr
       <div className="confirm-delete-icon" aria-hidden="true">
         <Icon name="trash" />
       </div>
-      <h2 className="confirm-delete-title">{t('app.confirm.delete.title')}</h2>
-      <p className="confirm-delete-message">{t('app.confirm.delete.message')}</p>
+      <h2 className="confirm-delete-title">{heading}</h2>
+      <p className="confirm-delete-message">{message ?? t('app.confirm.delete.message')}</p>
       <div className="confirm-delete-actions">
         <button type="button" className="btn-cancel" onClick={onCancel} autoFocus>
           {t('app.confirm.delete.cancel')}
