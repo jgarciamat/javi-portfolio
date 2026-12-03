@@ -86,8 +86,8 @@ describe('EntitlementService', () => {
     );
     // Bank statement imports are free and unlimited on every plan.
     expect(() => service.assertCanCreate('u1', 'imports', 500)).not.toThrow();
-    expect(thrown(() => service.assertCanCreate('u1', 'accounts', 3))).toEqual(
-      expect.objectContaining({ code: 'PLAN_LIMIT', details: { resource: 'accounts', limit: 3 } })
+    expect(thrown(() => service.assertCanCreate('u1', 'accounts', 5))).toEqual(
+      expect.objectContaining({ code: 'PLAN_LIMIT', details: { resource: 'accounts', limit: 5 } })
     );
   });
 

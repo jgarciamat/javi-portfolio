@@ -103,7 +103,7 @@ function Outlook({
         </p>
       )}
       <ScrollRegion className="table-scroll" label={t('app.forecast.outlook')}>
-        <table className="data-table">
+        <table className="data-table forecast-table">
           <thead>
             <tr>
               {['month', 'endAvailable', 'income', 'expenses', 'saving'].map((c) => (
@@ -112,17 +112,23 @@ function Outlook({
             </tr>
           </thead>
           <tbody>
+            {/* On a phone each month is a small card and every figure says what it is (data-label). */}
             {forecast.projection.map((p) => (
               <tr key={`${p.year}-${p.month}`}>
                 <td>
                   {monthName(p.month, 'short')} {String(p.year).slice(2)}
                 </td>
-                <td className={p.endAvailable < 0 ? 'forecast-negative' : undefined}>
+                <td
+                  data-label={t('app.forecast.col.endAvailable')}
+                  className={p.endAvailable < 0 ? 'forecast-negative' : undefined}
+                >
                   <strong>{money(p.endAvailable)}</strong>
                 </td>
-                <td>{money(p.income)}</td>
-                <td>{money(p.fixedExpenses + p.variableExpenses)}</td>
-                <td>{money(p.saving)}</td>
+                <td data-label={t('app.forecast.col.income')}>{money(p.income)}</td>
+                <td data-label={t('app.forecast.col.expenses')}>
+                  {money(p.fixedExpenses + p.variableExpenses)}
+                </td>
+                <td data-label={t('app.forecast.col.saving')}>{money(p.saving)}</td>
               </tr>
             ))}
           </tbody>

@@ -73,7 +73,7 @@ for (const width of [390, 1280]) {
 }
 
 /**
- * Four accounts (the demo has fewer, and a fourth would hit the free plan): the answer of the
+ * Four accounts (more than the demo has, without creating any): the answer of the
  * server is widened, nothing is written. The list arrives 1 s late.
  */
 async function fourAccountsLate(page: import('@playwright/test').Page) {

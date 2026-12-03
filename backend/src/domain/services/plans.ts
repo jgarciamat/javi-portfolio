@@ -52,9 +52,9 @@ export interface PlanLimits {
 export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
   free: {
     resources: {
-      accounts: 3,
+      accounts: 5,
       budgets: 5,
-      goals: 2,
+      goals: 4,
       recurringRules: 5,
       customAlerts: 3,
       // The tax return calculator: three calculations per Renta campaign (they start again each one).
@@ -62,7 +62,8 @@ export const PLAN_LIMITS: Record<PlanId, PlanLimits> = {
       // The self-employed tax drafts (VAT, income tax advance, contribution): one per quarter,
       // only for the current quarter.
       autonomoDrafts: 1,
-      // ...and one of those drafts downloaded as a PDF (in total).
+      // ...and one of those drafts downloaded as a PDF per calendar quarter (by the day in
+      // mainland Spain).
       autonomoPdfs: 1,
       // Investments, property and debts (any kind, in total).
       assets: 3,

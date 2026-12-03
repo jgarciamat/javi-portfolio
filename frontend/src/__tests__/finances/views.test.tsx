@@ -385,10 +385,33 @@ describe('GoalsView', () => {
       icon: '🎯',
     });
 
-    fireEvent.click(screen.getByRole('button', { name: tr('app.accounts.archive') }));
+    // The buttons show their word, and their name says which goal and what happens.
+    const archive = screen.getByRole('button', {
+      name: tr('app.goals.archiveLabel', { name: 'Viaje' }),
+    });
+    expect(archive).toHaveTextContent(tr('app.goals.archive'));
+    fireEvent.click(archive);
     await waitFor(() => expect(api.goalApi.update).toHaveBeenCalledWith('g1', { archived: true }));
-    fireEvent.click(screen.getByRole('button', { name: `${tr('app.common.delete')} Viaje` }));
+    const remove = screen.getByRole('button', {
+      name: tr('app.goals.deleteLabel', { name: 'Viaje' }),
+    });
+    expect(remove).toHaveTextContent(tr('app.goals.delete'));
+    // Deleting asks first: «no» keeps the goal.
+    fireEvent.click(remove);
+    const dialog = screen.getByRole('dialog', { name: tr('app.goals.deleteTitle') });
+    expect(dialog).toHaveTextContent(tr('app.goals.deleteConfirm', { name: 'Viaje' }));
+    fireEvent.click(screen.getByRole('button', { name: tr('app.confirm.delete.cancel') }));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(api.goalApi.delete).not.toHaveBeenCalled();
+    fireEvent.click(remove);
+    fireEvent.click(screen.getByRole('button', { name: tr('app.confirm.delete.confirm') }));
+    expect(screen.queryByRole('dialog')).toBeNull();
     await waitFor(() => expect(api.goalApi.delete).toHaveBeenCalledWith('g1'));
+    fireEvent.click(screen.getByRole('button', { name: tr('app.goals.showArchived') }));
+    fireEvent.click(
+      screen.getByRole('button', { name: tr('app.goals.unarchiveLabel', { name: 'Coche' }) })
+    );
+    await waitFor(() => expect(api.goalApi.update).toHaveBeenCalledWith('g2', { archived: false }));
   });
 
   it('shows the category a new goal creates in the list of categories at once', async () => {

@@ -573,6 +573,15 @@ html {
   .btn-logout {
     padding: 0.35rem 0.5rem;
   }
+
+  /* «Diciembre 2026» touched «Siguiente» at 360 px: slimmer buttons leave the title its room. */
+  .month-nav {
+    gap: 0.3rem;
+  }
+
+  .btn-nav {
+    padding: 0.4rem 0.5rem;
+  }
 }
 
 /* A section that is still downloading: without the paragraph's margin, which would run out

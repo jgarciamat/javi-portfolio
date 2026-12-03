@@ -416,11 +416,11 @@ export interface ImportUsageRepository {
   increment(userId: string): number;
 }
 
-/** How many draft PDFs a self-employed user has downloaded. */
+/** How many draft PDFs a self-employed user has downloaded in each calendar quarter. */
 export interface AutonomoPdfRepository {
-  count(userId: string): number;
-  /** One more download; returns how many there are now. */
-  increment(userId: string): number;
+  count(userId: string, year: number, quarter: number): number;
+  /** One more download in that quarter; returns how many there are now. */
+  increment(userId: string, year: number, quarter: number): number;
 }
 
 /** How many payments detected in the bank notifications a user added in each month (YYYY-MM). */

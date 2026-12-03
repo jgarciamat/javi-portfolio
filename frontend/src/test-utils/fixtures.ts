@@ -450,9 +450,9 @@ export const catalog = (over: Partial<PlanCatalog> = {}): PlanCatalog => ({
   limits: {
     free: {
       resources: {
-        accounts: 3,
+        accounts: 5,
         budgets: 5,
-        goals: 2,
+        goals: 4,
         recurringRules: 5,
         customAlerts: 3,
         rentaCalculations: 3,

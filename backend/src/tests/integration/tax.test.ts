@@ -672,7 +672,7 @@ describe('Self-employed: professional categories and quarterly tax', () => {
       });
     });
 
-    it('lets the free plan download one PDF only, and Premium as many as it wants', async () => {
+    it('lets the free plan download one PDF a quarter, and Premium as many as it wants', async () => {
       const pdf = () => request(ctx.app).post('/api/business/draft/pdf').set(user.auth);
       for (let i = 1; i <= 2; i++) expect((await pdf().expect(201)).body).toEqual({ used: i });
       expireTrial(ctx, user);
@@ -681,6 +681,24 @@ describe('Self-employed: professional categories and quarterly tax', () => {
       const overview = (await request(ctx.app).get('/api/billing').set(user.auth)).body;
       expect(overview.usage.autonomoPdfs).toBe(2);
       await request(ctx.app).post('/api/business/draft/pdf').expect(401);
+      // The next quarter starts again: one download, whatever the app sends with it.
+      ctx.clock.set('2026-10-02T10:00:00Z');
+      const usage = async () =>
+        (await request(ctx.app).get('/api/billing').set(user.auth)).body.usage.autonomoPdfs;
+      expect(await usage()).toBe(0);
+      expect((await pdf().send({ year: 2027, quarter: 1 }).expect(201)).body).toEqual({ used: 1 });
+      await pdf().send({ year: 2027, quarter: 2 }).expect(402);
+      expect(await usage()).toBe(1);
+    });
+
+    it('does not count the PDF spent before downloads were kept per quarter', async () => {
+      ctx.container.db
+        .prepare('INSERT INTO autonomo_pdfs (user_id, uses) VALUES (?, 1)')
+        .run(user.id);
+      expireTrial(ctx, user);
+      const pdf = () => request(ctx.app).post('/api/business/draft/pdf').set(user.auth);
+      expect((await pdf().expect(201)).body).toEqual({ used: 1 });
+      await pdf().expect(402);
     });
 
     it('is unlimited in the trial and rejects invalid data', async () => {

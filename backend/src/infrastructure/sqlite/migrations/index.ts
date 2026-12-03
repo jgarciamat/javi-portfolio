@@ -47,6 +47,7 @@ import { debtPayments } from './046-debt-payments';
 import { accountSplits } from './047-account-splits';
 import { captureMonthUses } from './048-capture-month-uses';
 import { referralMonthPerFriend } from './049-referral-month-per-friend';
+import { autonomoQuarterPdfs } from './050-autonomo-quarter-pdfs';
 import { gettingStartedSetting } from './013-getting-started-setting';
 
 /** Ordered list of schema migrations. Never edit an applied one: add a new file. */
@@ -100,4 +101,5 @@ export const migrations: Migration[] = [
   accountSplits,
   captureMonthUses,
   referralMonthPerFriend,
+  autonomoQuarterPdfs,
 ];

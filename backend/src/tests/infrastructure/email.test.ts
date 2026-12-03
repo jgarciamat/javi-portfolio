@@ -33,7 +33,7 @@ describe('ResendEmailSender', () => {
   });
 
   it('sends the trial notices with the date, what stays free and a link to the plans', async () => {
-    const usage = { accounts: 3, budgets: 7, goals: 0, recurringRules: 1 };
+    const usage = { accounts: 5, budgets: 7, goals: 0, recurringRules: 1 };
     await sender.sendTrialNotice(
       'a@b.c',
       'Ana',
@@ -55,7 +55,7 @@ describe('ResendEmailSender', () => {
     const [soon, last, ended] = send.mock.calls.map((c) => c[0]);
     expect(soon.subject).toBe('Tu prueba de Premium termina el 29 de marzo');
     expect(soon.text).toContain('no hay tarjeta y no se cobra nada');
-    expect(soon.text).toContain('Tienes 3 cuentas; el plan gratuito permite 3');
+    expect(soon.text).toContain('Tienes 5 cuentas; el plan gratuito permite 5');
     expect(soon.text).toContain('Tienes 7 presupuestos');
     expect(soon.text).not.toContain('metas;');
     expect(soon.text).not.toContain('movimientos automáticos;');
@@ -63,7 +63,7 @@ describe('ResendEmailSender', () => {
     expect(soon.html).toContain('href="https://app.test/pricing"');
     expect(last.subject).toBe('Your Premium trial ends today');
     expect(last.text).toContain('Nothing is charged');
-    expect(last.text).toContain('You have 3 accounts');
+    expect(last.text).toContain('You have 5 accounts');
     expect(ended.subject).toBe('Tu prueba de Premium ha terminado');
     expect(ended.text).toContain('No te escribiremos más sobre la prueba');
     expect(ended.html).not.toContain('<b>');

@@ -81,7 +81,13 @@ export class SqlitePersonalDataReader implements PersonalDataReader {
            FROM autonomo_quarter_drafts WHERE user_id = ? ORDER BY year, quarter`,
           userId
         ),
+        // The total from before the downloads were counted per quarter.
         autonomoPdfs: this.uses('autonomo_pdfs', userId),
+        autonomoPdfsByQuarter: this.all(
+          `SELECT year, quarter, uses FROM autonomo_quarter_pdfs
+           WHERE user_id = ? ORDER BY year, quarter`,
+          userId
+        ),
       },
       imports: this.uses('import_uses', userId),
       capturesByMonth: this.all(

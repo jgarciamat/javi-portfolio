@@ -46,18 +46,13 @@ html.wiz-big-text {
   outline: 3px solid var(--accent-400);
   outline-offset: 2px;
 }
-/* «Start a new return»: the same pill as the other tools, in a red that reads in light and dark. */
+/* «Start a new return»: a secondary pill like the other tools, only its words in red (the
+   confirmation dialog is the one that warns); a filled red button weighed more than the result. */
 .wiz-tool.wiz-tool-danger {
-  border-color: #b91c1c;
-  background: #b91c1c;
-  color: #fff;
-  font-weight: 600;
+  color: var(--red-400);
 }
 .wiz-tool.wiz-tool-danger:hover {
-  background: #991b1b;
-}
-.wiz-tool.wiz-tool-danger:focus-visible {
-  outline-color: #fca5a5;
+  border-color: var(--red-400);
 }
 .wiz-tool-icon {
   font-weight: 800;
@@ -543,8 +538,7 @@ html.wiz-contrast .wiz select {
   border-width: 2px;
 }
 html.wiz-contrast .wiz-tool.wiz-tool-danger {
-  border-color: var(--slate-50);
-  background: #7f1d1d;
+  color: var(--red-300);
 }
 html.wiz-contrast .wiz-link {
   color: var(--slate-50);
@@ -619,7 +613,7 @@ html.wiz-contrast .wiz-skip-below,
     font-size: 0.8rem;
     padding: 0.3rem 0.5rem;
   }
-  /* The red button (or «Start again») takes the whole third row: one clean line. */
+  /* «Start a new return» takes the whole third row: one clean line. */
   .wiz-tool.wiz-tool-danger {
     grid-column: 1 / -1;
   }

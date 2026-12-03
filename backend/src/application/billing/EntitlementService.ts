@@ -29,7 +29,7 @@ const RESOURCE_LABELS: Record<LimitedResource, string> = {
   customAlerts: 'alertas',
   rentaCalculations: 'cálculos de la Renta',
   autonomoDrafts: 'borradores de autónomo',
-  autonomoPdfs: 'PDF de borradores de autónomo',
+  autonomoPdfs: 'PDF de borradores de autónomo este trimestre',
   assets: 'inversiones y deudas',
   imports: 'importaciones de extractos',
   captures: 'pagos detectados este mes',

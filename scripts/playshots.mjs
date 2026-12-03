@@ -88,7 +88,11 @@ for (let i = 0; i < 8; i++) {
   if (!closed) break;
   await sleep(250);
 }
-await scrollToText(/^Saldo disponible$/, T ? 330 : 250);
+// «Importar extracto» whole, just under the sticky month bar (it used to be half under it).
+const stickyBottom = await page.evaluate(
+  () => document.querySelector('.dashboard-sticky')?.getBoundingClientRect().bottom ?? 0
+);
+await scrollToText(/^Importar extracto$/, stickyBottom + 12);
 await shot('01-home');
 
 // 2 · Previsión de fin de mes
