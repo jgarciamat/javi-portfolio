@@ -385,10 +385,24 @@ describe('GoalsView', () => {
       icon: '🎯',
     });
 
-    fireEvent.click(screen.getByRole('button', { name: tr('app.accounts.archive') }));
+    // The buttons show their word, and their name says which goal and what happens.
+    const archive = screen.getByRole('button', {
+      name: tr('app.goals.archiveLabel', { name: 'Viaje' }),
+    });
+    expect(archive).toHaveTextContent(tr('app.goals.archive'));
+    fireEvent.click(archive);
     await waitFor(() => expect(api.goalApi.update).toHaveBeenCalledWith('g1', { archived: true }));
-    fireEvent.click(screen.getByRole('button', { name: `${tr('app.common.delete')} Viaje` }));
+    const remove = screen.getByRole('button', {
+      name: tr('app.goals.deleteLabel', { name: 'Viaje' }),
+    });
+    expect(remove).toHaveTextContent(tr('app.goals.delete'));
+    fireEvent.click(remove);
     await waitFor(() => expect(api.goalApi.delete).toHaveBeenCalledWith('g1'));
+    fireEvent.click(screen.getByRole('button', { name: tr('app.goals.showArchived') }));
+    fireEvent.click(
+      screen.getByRole('button', { name: tr('app.goals.unarchiveLabel', { name: 'Coche' }) })
+    );
+    await waitFor(() => expect(api.goalApi.update).toHaveBeenCalledWith('g2', { archived: false }));
   });
 
   it('shows the category a new goal creates in the list of categories at once', async () => {

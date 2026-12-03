@@ -257,6 +257,22 @@
   background: var(--slate-700);
 }
 
+/* The same small button with its word next to the icon (the goals' «Archive» and «Delete»). */
+.icon-btn.icon-btn--labelled {
+  width: auto;
+  min-height: 2.75rem;
+  height: auto;
+  gap: 0.35rem;
+  padding: 0 0.75rem;
+  color: var(--slate-200);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.entity-actions:has(.icon-btn--labelled) {
+  gap: 0.5rem;
+}
+
 /* ─── Forms ───────────────────────────────────────────────────────────────── */
 
 .inline-form,

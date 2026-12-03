@@ -53,7 +53,8 @@ function GoalCard({
   const { t, tCategory } = useI18n();
   const { money, date } = useFormat();
   const { progress } = goal;
-  const archiveLabel = t(goal.archived ? 'app.accounts.unarchive' : 'app.accounts.archive');
+  // The buttons say what they do in words: an icon alone was not understood.
+  const archive = goal.archived ? 'unarchive' : 'archive';
   return (
     <li className={`goal-card${goal.archived ? ' entity-item--muted' : ''}`}>
       <div className="goal-head">
@@ -95,20 +96,18 @@ function GoalCard({
       )}
       <div className="entity-actions">
         <button
-          className="icon-btn"
+          className="icon-btn icon-btn--labelled"
           onClick={onToggleArchive}
-          aria-label={archiveLabel}
-          title={archiveLabel}
+          aria-label={t(`app.goals.${archive}Label`, { name: goal.name })}
         >
-          {goal.archived ? '♻️' : '🗄️'}
+          <span aria-hidden="true">{goal.archived ? '♻️' : '🗄️'}</span> {t(`app.goals.${archive}`)}
         </button>
         <button
-          className="icon-btn"
+          className="icon-btn icon-btn--labelled"
           onClick={onDelete}
-          aria-label={`${t('app.common.delete')} ${goal.name}`}
-          title={t('app.common.delete')}
+          aria-label={t('app.goals.deleteLabel', { name: goal.name })}
         >
-          <Icon name="trash" />
+          <Icon name="trash" /> {t('app.goals.delete')}
         </button>
       </div>
     </li>
