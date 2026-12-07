@@ -69,3 +69,24 @@ www.winjgm.com {
 winjgm.com {
   redir https://finanverso.app{uri} permanent
 }
+
+# Tareas en casa (repositorio jgarciamat/tareas-casa): su contenedor "tareas" se une a la red de este
+# compose. Si no está arrancado, solo este dominio responde 502; el resto no se ve afectado.
+tareas.finanverso.app {
+  encode zstd gzip
+
+  header {
+    Strict-Transport-Security "max-age=31536000"
+    X-Content-Type-Options "nosniff"
+    -Server
+  }
+
+  request_body {
+    max_size 2MB
+  }
+
+  reverse_proxy tareas:3103 {
+    # The visitor's real IP (Caddy takes it from Cloudflare), so rate limits cannot be dodged
+    header_up X-Forwarded-For {client_ip}
+  }
+}
